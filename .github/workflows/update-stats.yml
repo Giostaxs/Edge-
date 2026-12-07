@@ -27,10 +27,9 @@ jobs:
 
       - name: Run trading stats and chart scripts
         run: |
-          find scripts -maxdepth 3
           mkdir -p reviews
-          python scripts/analyze.py
-          python scripts/plot_equity.py
+          python scripts/scripts/analyze.py
+          python scripts/scripts/plot_equity.py
 
       - name: Commit updated stats and charts
         run: |

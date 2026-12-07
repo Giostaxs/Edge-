@@ -5,6 +5,7 @@ on:
     paths:
       - 'trade-logs/**'
       - 'scripts/**'
+      - '*.py'
   workflow_dispatch:
 
 permissions:
@@ -15,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
@@ -27,9 +28,15 @@ jobs:
 
       - name: Run trading stats and chart scripts
         run: |
+          ls -la
           mkdir -p reviews
-          python scripts/analyze.py
-          python scripts/plot_equity.py
+          if [ -f "scripts/analyze.py" ]; then
+            python scripts/analyze.py
+            python scripts/plot_equity.py
+          else
+            python analyze.py
+            python plot_equity.py
+          fi
 
       - name: Commit updated stats and charts
         run: |

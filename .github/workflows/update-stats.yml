@@ -1,4 +1,3 @@
-yaml
 name: Update Trading Stats
 
 on:
@@ -28,6 +27,7 @@ jobs:
 
       - name: Run trading stats and chart scripts
         run: |
+          mkdir -p reviews
           python scripts/analyze.py
           python scripts/plot_equity.py
 

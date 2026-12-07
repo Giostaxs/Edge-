@@ -4,9 +4,9 @@ import pandas as pd
 
 # Find all CSV files in trade-logs/
 files = glob.glob("trade-logs/*.csv")
-if not files:
-print("No CSV files found in trade-logs/")
-exit(0)
+if not files:  # (or similar condition on line 7)
+    print("No CSV files found in trade-logs/")
+    exit(0)
 
 dfs = [pd.read_csv(f) for f in files]
 df = pd.concat(dfs, ignore_index=True)

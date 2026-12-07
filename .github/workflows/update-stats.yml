@@ -1,1 +1,39 @@
-name:%20Update%20Trading%20Stats%0A%0Aon%3A%0A%20%20push%3A%0A%20%20%20%20paths%3A%0A%20%20%20%20%20%20-%20'trade-logs/**'%0A%20%20%20%20%20%20-%20'scripts/**'%0A%20%20workflow_dispatch:%0A%0Apermissions:%0A%20%20contents:%20write%0A%0Ajobs:%0A%20%20calculate-stats:%0A%20%20%20%20runs-on:%20ubuntu-latest%0A%20%20%20%20steps:%0A%20%20%20%20%20%20-%20name:%20Checkout%20repository%0A%20%20%20%20%20%20%20%20uses:%20actions/checkout@v4%0A%0A%20%20%20%20%20%20-%20name:%20Set%20up%20Python%0A%20%20%20%20%20%20%20%20uses:%20actions/setup-python@v5%0A%20%20%20%20%20%20%20%20with:%0A%20%20%20%20%20%20%20%20%20%20python-version:%20'3.11'%0A%0A%20%20%20%20%20%20-%20name:%20Install%20dependencies%0A%20%20%20%20%20%20%20%20run:%20pip%20install%20pandas%20matplotlib%0A%0A%20%20%20%20%20%20-%20name:%20Run%20trading%20stats%20and%20chart%20scripts%0A%20%20%20%20%20%20%20%20run:%20%7C%0A%20%20%20%20%20%20%20%20%20%20python%20scripts/analyze.py%0A%20%20%20%20%20%20%20%20%20%20python%20scripts/plot_equity.py%0A%0A%20%20%20%20%20%20-%20name:%20Commit%20updated%20stats%20and%20charts%0A%20%20%20%20%20%20%20%20run:%20%7C%0A%20%20%20%20%20%20%20%20%20%20git%20config%20--local%20user.email%20%22github-actions%5Bbot%5D@https://github.com%22%0A%20%20%20%20%20%20%20%20%20%20git%20config%20--local%20user.name%20%22github-actions%5Bbot%5D%22%0A%20%20%20%20%20%20%20%20%20%20git%20add%20reviews/latest-stats.md%20reviews/equity-curve.png%0A%20%20%20%20%20%20%20%20%20%20git%20diff%20--quiet%20&&%20git%20diff%20--staged%20--quiet%20%7C%7C%20(git%20commit%20-m%20%22Auto-update%20stats%20and%20equity%20curve%22%20&&%20git%20push)%0A
+yaml
+name: Update Trading Stats
+
+on:
+  push:
+    paths:
+      - 'trade-logs/**'
+      - 'scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  calculate-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pandas matplotlib
+
+      - name: Run trading stats and chart scripts
+        run: |
+          python scripts/analyze.py
+          python scripts/plot_equity.py
+
+      - name: Commit updated stats and charts
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add reviews/latest-stats.md reviews/equity-curve.png
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update stats and equity curve" && git push)

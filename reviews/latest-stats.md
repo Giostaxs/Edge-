@@ -1,8 +1,8 @@
 # Latest Trading Stats
 
-- **Completed Round-Trip Trades:** 86
-- **Win Rate:** 55.81% (48W / 38L)
-- **Total Gross P&L:** $4,263.04
-- **Profit Factor:** 1.29
-- **Average Win:** $393.33
-- **Average Loss:** $-384.66
+- **Completed Round-Trip Trades:** 107
+- **Win Rate:** 52.34% (56W / 51L)
+- **Total Gross P&L:** $2,987.66
+- **Profit Factor:** 1.15
+- **Average Win:** $412.78
+- **Average Loss:** $-394.67
